@@ -17,7 +17,7 @@ Allow the website origin in the API CORS configuration and the Google web client
 
 Use Google to create an account or sign in with the same identity as the mobile app. Existing local accounts can sign in by password. The API ends previous sessions on sign-in. The admin dashboard is at `/admin`.
 
-The Premium page loads the backend plan list. Deploy the API with quarterly order support before enabling this website version. The browser submits only the plan code to create a Razorpay order and checks the returned total against the displayed price. The server verifies the signed result and captured amount. A failed verification can be retried from the same tab after refresh. Keep the payment reference for support if verification remains pending.
+The Premium page loads the backend plan list. Available plans are monthly, yearly and lifetime. The browser submits only the plan code to create a Razorpay order and checks the returned total against the displayed price. The server verifies the signed result and captured amount. A failed verification can be retried from the same tab after refresh. Keep the payment reference for support if verification remains pending.
 
 Use Razorpay test keys on an isolated backend for [provider testing](https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/integration-steps/). Verify success, cancellation and delayed capture before release. Only the public checkout key reaches the browser.
 

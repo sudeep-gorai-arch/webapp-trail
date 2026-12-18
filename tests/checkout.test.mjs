@@ -4,7 +4,7 @@ import { chromium } from "playwright";
 
 const base = "http://127.0.0.1:3210";
 const plans = [
-  ["MONTHLY", "Monthly", 149], ["QUARTERLY", "Quarterly", 249],
+  ["MONTHLY", "Monthly", 149],
   ["YEARLY", "Yearly", 399], ["LIFETIME", "Lifetime", 799],
 ].map(([plan, title, amount]) => ({ plan, title, amount, currency: "INR" }));
 
@@ -50,7 +50,9 @@ test("guest sign-in, live pricing, cancellation, changed totals and retry after 
     if (url.pathname.endsWith("/auth/google")) return response({
       token: "test", user: { id: "test", username: "test" },
     });
-    if (url.pathname.endsWith("/subscriptions/plans")) return response(plans);
+    if (url.pathname.endsWith("/subscriptions/plans")) return response([
+      ...plans, { plan: "QUARTERLY", title: "Quarterly", amount: 249, currency: "INR" },
+    ]);
     if (url.pathname.endsWith("/subscriptions/create-order")) {
       orders.push(req.postDataJSON());
       return response({ orderId: mode, keyId: "test", currency: "INR",
@@ -66,6 +68,8 @@ test("guest sign-in, live pricing, cancellation, changed totals and retry after 
 
   await page.goto(base + "/premium");
   for (const plan of plans) await page.getByText("₹" + plan.amount, { exact: true }).waitFor();
+  assert.equal(await page.locator("article").count(), 3);
+  assert.equal(await page.getByText(/Quarterly|₹249/i).count(), 0);
   const choose = page.getByRole("button", { name: "Choose Monthly" });
   const navFits = () => page.locator("nav").evaluate(nav => nav.scrollWidth <= nav.clientWidth);
   assert.equal(await navFits(), true);

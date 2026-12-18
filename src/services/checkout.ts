@@ -40,10 +40,14 @@ declare global {
   }
 }
 
+// Older API deployments may still advertise retired products.
+const availablePlans = new Set(["MONTHLY", "YEARLY", "LIFETIME"]);
+
 export async function listPlans(): Promise<Plan[]> {
   const { data } = await API.get<ApiResponse<Plan[]>>("/subscriptions/plans");
-  const plans = data.data;
-  if (!data.success || !Array.isArray(plans) || !plans.length ||
+  if (!data.success || !Array.isArray(data.data)) throw new Error("Invalid plan list");
+  const plans = data.data.filter(item => availablePlans.has(item.plan));
+  if (!plans.length ||
       !plans.every(p => p.plan && p.title && p.currency === "INR" &&
         Number.isSafeInteger(p.amount * 100) && p.amount > 0)) {
     throw new Error("Invalid plan list");
@@ -52,6 +56,7 @@ export async function listPlans(): Promise<Plan[]> {
 }
 
 export async function openCheckout(plan: Plan): Promise<Receipt | null> {
+  if (!availablePlans.has(plan.plan)) throw new Error("Plan unavailable");
   const Razorpay = window.Razorpay;
   if (!Razorpay) throw new Error("Checkout unavailable");
   const { data } = await API.post<ApiResponse<Order>>("/subscriptions/create-order", {
