@@ -67,9 +67,13 @@ test("guest sign-in, live pricing, cancellation, changed totals and retry after 
   await page.goto(base + "/premium");
   for (const plan of plans) await page.getByText("₹" + plan.amount, { exact: true }).waitFor();
   const choose = page.getByRole("button", { name: "Choose Monthly" });
+  const navFits = () => page.locator("nav").evaluate(nav => nav.scrollWidth <= nav.clientWidth);
+  assert.equal(await navFits(), true);
   await choose.click();
   await page.getByText("Test Google").click();
   await page.waitForURL("**/premium#plans");
+  await page.getByRole("button", { name: "Account menu" }).waitFor();
+  assert.equal(await navFits(), true);
   assert.equal(orders.length, 0);
   await choose.click();
   await page.getByText(/Checkout closed/).waitFor();

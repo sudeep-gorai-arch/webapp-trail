@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 import { usePathname, useRouter } from "next/navigation";
 
@@ -31,44 +31,44 @@ interface AuthUser {
   role?: Role | null;
 }
 
+function subscribe(listener: () => void) {
+  window.addEventListener("storage", listener);
+  window.addEventListener("flexiwalls-settings", listener);
+  return () => {
+    window.removeEventListener("storage", listener);
+    window.removeEventListener("flexiwalls-settings", listener);
+  };
+}
+
+function readUser(value: string | null): AuthUser | null {
+  try {
+    return value ? JSON.parse(value) : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function Navbar() {
   const pathname = usePathname();
 
   const router = useRouter();
 
-  const [user, setUser] = useState<AuthUser | null>(null);
+  const user = readUser(useSyncExternalStore(subscribe,
+    () => localStorage.getItem("token") ? localStorage.getItem("user") : null,
+    () => null));
 
   const [open, setOpen] = useState(false);
 
   const [themeOpen, setThemeOpen] = useState(false);
 
-  const [theme, setTheme] = useState("dark");
+  const theme = useSyncExternalStore(subscribe,
+    () => localStorage.getItem("theme") || "dark", () => "dark");
 
   const [logoutLoading, setLogoutLoading] = useState(false);
 
   useEffect(() => {
-    const savedUser = localStorage.getItem("user");
-
-    if (savedUser) {
-      try {
-        const parsed: AuthUser = JSON.parse(savedUser);
-
-        setUser(parsed);
-      } catch {
-        localStorage.removeItem("user");
-
-        setUser(null);
-      }
-    } else {
-      setUser(null);
-    }
-
-    const savedTheme = localStorage.getItem("theme") || "dark";
-
-    setTheme(savedTheme);
-
-    document.documentElement.setAttribute("data-theme", savedTheme);
-  }, [pathname]);
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
 
   const isAdmin = user?.role?.name === "ADMIN";
 
@@ -85,7 +85,7 @@ export default function Navbar() {
 
       localStorage.removeItem("user");
 
-      setUser(null);
+      window.dispatchEvent(new Event("flexiwalls-settings"));
 
       setOpen(false);
 
@@ -98,11 +98,9 @@ export default function Navbar() {
   }
 
   function changeTheme(value: string) {
-    setTheme(value);
-
     localStorage.setItem("theme", value);
 
-    document.documentElement.setAttribute("data-theme", value);
+    window.dispatchEvent(new Event("flexiwalls-settings"));
 
     setThemeOpen(false);
   }
@@ -185,8 +183,8 @@ top-0
 left-0
 w-full
 z-50
-px-8
-py-5
+px-3 sm:px-6
+py-4
 flex
 items-center
 justify-between
@@ -197,6 +195,7 @@ glass
 
       <Link
         href="/"
+        aria-label="FlexiWalls home"
         className="
 flex
 items-center
@@ -217,7 +216,7 @@ shadow-purple-500/40
 
         <span
           className="
-text-3xl
+hidden min-[420px]:block text-xl sm:text-2xl xl:text-3xl
 font-black
 gradient-text
 "
@@ -228,27 +227,27 @@ gradient-text
 
       {/* MENU */}
 
-      <div
-        className="
-hidden
-md:flex
-gap-10
-"
-      >
-        {menus.map((m) => (
-          <Link
-            key={m.url}
-            href={m.url}
-            className={
-              pathname === m.url
-                ? "theme-text font-bold"
-                : "theme-muted hover:opacity-100 opacity-80"
-            }
-          >
+      <div className="hidden lg:flex gap-3 xl:gap-8">
+        {menus.map(m => (
+          <Link key={m.url} href={m.url}
+            className={pathname === m.url ? "theme-text font-bold" : "theme-muted hover:opacity-100 opacity-80"}>
             {m.name}
           </Link>
         ))}
       </div>
+
+      <details className="relative lg:hidden">
+        <summary className="cursor-pointer font-semibold">Menu</summary>
+        <div className="absolute top-12 -left-10 w-44 rounded-2xl p-3 shadow-xl theme-text"
+          style={{ background: "var(--bg-main)" }}>
+          {menus.map(m => (
+            <Link key={m.url} href={m.url} className="block px-3 py-2"
+              onClick={event => event.currentTarget.closest("details")?.removeAttribute("open")}>
+              {m.name}
+            </Link>
+          ))}
+        </div>
+      </details>
 
       {/* RIGHT */}
 
@@ -257,13 +256,14 @@ gap-10
 relative
 flex
 items-center
-gap-4
+gap-2 sm:gap-4
 "
       >
         {/* THEME */}
 
         <div className="relative">
           <button
+            aria-label="Choose theme"
             onClick={() => setThemeOpen(!themeOpen)}
             className="
 w-11
@@ -318,6 +318,7 @@ ${theme === t.value ? "bg-white/20" : ""}
         {user ? (
           <>
             <button
+              aria-label="Account menu"
               onClick={() => setOpen(!open)}
               className="
 flex
@@ -345,7 +346,7 @@ justify-center
                 <FiUser />
               </div>
 
-              <span>{user.username}</span>
+              <span className="hidden sm:block max-w-24 truncate">{user.username}</span>
             </button>
 
             {open && (
@@ -410,52 +411,12 @@ rounded-xl
             )}
           </>
         ) : (
-          <>
-            <div
-              className="
-w-11
-h-11
-rounded-full
-glass
-flex
-items-center
-justify-center
-"
-            >
-              <FiUser />
-            </div>
-
-            {pathname !== "/login" && (
-              <Link
-                href="/login"
-                className="
-px-6
-py-3
-rounded-full
-bg-white/10
-"
-              >
-                Login
-              </Link>
-            )}
-
-            {pathname !== "/signup" && (
-              <Link
-                href="/signup"
-                className="
-px-6
-py-3
-rounded-full
-bg-gradient-to-r
-from-blue-500
-to-purple-600
-font-bold
-"
-              >
-                Sign Up
-              </Link>
-            )}
-          </>
+          pathname !== "/login" && (
+            <Link href={pathname === "/premium" ? "/login?next=premium" : "/login"}
+              className="px-3 sm:px-6 py-3 rounded-full bg-gradient-to-r from-blue-600 to-purple-700 text-white font-bold">
+              Login
+            </Link>
+          )
         )}
       </div>
     </nav>
