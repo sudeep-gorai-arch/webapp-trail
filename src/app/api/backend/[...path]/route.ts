@@ -12,8 +12,20 @@ async function proxy(req: NextRequest, context: { params: Promise<{ path: string
   const route = "/" + path.join("/");
   const method = req.method;
   // Cookies are automatically attached: require same-origin on every mutation.
-  if (method !== "GET" && method !== "HEAD" && req.headers.get("origin") !== req.nextUrl.origin) {
-    return fail(403, "Cross-origin request blocked.");
+  if (method !== "GET" && method !== "HEAD") {
+    const rawOrigin = req.headers.get("origin");
+    let origin: URL;
+    try { origin = new URL(rawOrigin || ""); } catch { return fail(403, "Cross-origin request blocked."); }
+    // Next may normalize nextUrl's hostname to localhost. Compare the actual
+    // browser Host (not client-supplied forwarded-host) or an explicit origin.
+    const configured = process.env.WEB_APP_ORIGIN;
+    const loopback = origin.hostname === "localhost" || origin.hostname === "127.0.0.1";
+    if (origin.origin !== rawOrigin || origin.username || origin.password ||
+        (production && origin.protocol !== "https:" && !loopback) ||
+        (origin.protocol !== "https:" && origin.protocol !== "http:") ||
+        (configured ? origin.origin !== new URL(configured).origin : origin.host !== req.headers.get("host"))) {
+      return fail(403, "Cross-origin request blocked.");
+    }
   }
   const login = method === "POST" && (route === "/auth/google" || route === "/auth/login");
   const logout = method === "POST" && route === "/auth/logout";

@@ -11,7 +11,7 @@ import { FiEye, FiEyeOff } from "react-icons/fi";
 
 import Navbar from "@/components/website/Navbar";
 
-import { login, googleLogin } from "@/services/authService";
+import { login, googleLogin, getMe } from "@/services/authService";
 
 import axios from "axios";
 
@@ -46,7 +46,11 @@ export default function LoginPage() {
     const token = localStorage.getItem("session");
 
     if (token && localStorage.getItem("user")) {
-      router.replace(forPremium() ? "/premium#plans" : "/");
+      void getMe().then(result => {
+        if (localStorage.getItem("session") !== token) return;
+        localStorage.setItem("user", JSON.stringify(result.data));
+        router.replace(forPremium() ? "/premium#plans" : "/");
+      }).catch(() => { /* Invalid or unavailable session: keep sign-in visible. */ });
     }
   }, [router]);
 
