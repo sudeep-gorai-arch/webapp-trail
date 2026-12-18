@@ -1,4 +1,4 @@
-export default function PremiumBanner() {
+export default function PremiumBanner({ plansHere = false }: { plansHere?: boolean }) {
   const features = [
     "8K Ultra HD Wallpapers",
 
@@ -123,7 +123,7 @@ gradient-text
 
 "
           >
-            FlexiWalls Pro
+            FlexiWalls Premium
           </span>
         </h1>
 
@@ -185,8 +185,10 @@ transition
           ))}
         </div>
 
-        <button
+        <a href={plansHere ? "#plans" : "/premium#plans"}
           className="
+
+inline-block
 
 mt-10
 
@@ -215,8 +217,8 @@ transition
             color: "white",
           }}
         >
-          Upgrade Now 🚀
-        </button>
+          View plans
+        </a>
       </div>
     </div>
   );
