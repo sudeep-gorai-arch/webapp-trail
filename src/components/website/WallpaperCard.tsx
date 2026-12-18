@@ -12,7 +12,7 @@ import { Wallpaper } from "@/types/wallpaper";
 
 import { addFavorite } from "@/services/favoriteService";
 
-import { addDownload } from "@/services/downloadService";
+import { startProtectedDownload, downloadError } from "@/services/downloadService";
 
 export default function WallpaperCard({ wallpaper }: { wallpaper: Wallpaper }) {
   const router = useRouter();
@@ -27,7 +27,7 @@ export default function WallpaperCard({ wallpaper }: { wallpaper: Wallpaper }) {
     "https://picsum.photos/400/800";
 
   function checkLogin() {
-    const token = localStorage.getItem("token");
+    const token = localStorage.getItem("session");
 
     if (!token) {
       router.push("/login");
@@ -56,11 +56,9 @@ export default function WallpaperCard({ wallpaper }: { wallpaper: Wallpaper }) {
     e.preventDefault();
 
     try {
-      await addDownload(wallpaper.id);
-
-      window.open(image, "_blank");
+      await startProtectedDownload(wallpaper.id);
     } catch (error) {
-      window.open(image, "_blank");
+      window.alert(downloadError(error));
     }
   }
 

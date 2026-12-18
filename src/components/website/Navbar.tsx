@@ -54,7 +54,7 @@ export default function Navbar() {
   const router = useRouter();
 
   const user = readUser(useSyncExternalStore(subscribe,
-    () => localStorage.getItem("token") ? localStorage.getItem("user") : null,
+    () => localStorage.getItem("session") ? localStorage.getItem("user") : null,
     () => null));
 
   const [open, setOpen] = useState(false);
@@ -81,7 +81,7 @@ export default function Navbar() {
     } catch (error) {
       console.log("Logout failed:", error);
     } finally {
-      localStorage.removeItem("token");
+      localStorage.removeItem("session");
 
       localStorage.removeItem("user");
 

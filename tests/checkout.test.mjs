@@ -48,7 +48,7 @@ test("guest sign-in, live pricing, cancellation, changed totals and retry after 
     });
     if (req.method() === "OPTIONS") return response(null);
     if (url.pathname.endsWith("/auth/google")) return response({
-      token: "test", user: { id: "test", username: "test" },
+      user: { id: "test", username: "test" },
     });
     if (url.pathname.endsWith("/subscriptions/plans")) return response([
       ...plans, { plan: "QUARTERLY", title: "Quarterly", amount: 249, currency: "INR" },

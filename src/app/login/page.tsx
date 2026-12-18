@@ -43,15 +43,16 @@ export default function LoginPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    const token = localStorage.getItem("session");
 
     if (token && localStorage.getItem("user")) {
       router.replace(forPremium() ? "/premium#plans" : "/");
     }
   }, [router]);
 
-  function finishLogin({ token, user }: AuthResponse) {
-    localStorage.setItem("token", token);
+  function finishLogin({ user }: AuthResponse) {
+    localStorage.removeItem("token");
+    localStorage.setItem("session", crypto.randomUUID());
     localStorage.setItem("user", JSON.stringify(user));
     const role = typeof user.role === "string" ? user.role : user.role?.name;
     router.replace(forPremium() ? "/premium#plans" : role === "ADMIN" ? "/admin" : "/");
