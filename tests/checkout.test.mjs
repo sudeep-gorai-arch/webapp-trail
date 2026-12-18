@@ -1,6 +1,6 @@
-const { test } = require("node:test");
-const assert = require("node:assert/strict");
-const { chromium } = require("playwright");
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
 
 const base = "http://127.0.0.1:3210";
 const plans = [
