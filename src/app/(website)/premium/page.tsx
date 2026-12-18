@@ -58,7 +58,7 @@ export default function PremiumPage() {
   async function pay(plan?: Plan) {
     if (lock.current) return;
     const id = account()?.id;
-    if (!localStorage.getItem("token") || !id) {
+    if (!localStorage.getItem("session") || !id) {
       router.push("/login?next=premium");
       return;
     }

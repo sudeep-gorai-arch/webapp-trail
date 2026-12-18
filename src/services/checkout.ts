@@ -98,7 +98,7 @@ export async function verifyPayment(payment: Pending) {
     premiumUntil: string;
     currentPlan: string;
   }>>("/subscriptions/verify", payment);
-  if (!data.success || !data.data?.isPremium || data.data.currentPlan !== payment.plan) {
+  if (!data.success || !data.data?.isPremium) {
     throw new Error("Activation not confirmed");
   }
   return data.data;

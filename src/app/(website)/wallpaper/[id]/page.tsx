@@ -12,7 +12,7 @@ import WallpaperGrid from "@/components/website/WallpaperGrid";
 
 import { getWallpaperById, getWallpapers } from "@/services/wallpaperService";
 
-import { addDownload } from "@/services/downloadService";
+import { startProtectedDownload, downloadError } from "@/services/downloadService";
 
 import { Wallpaper } from "@/types/wallpaper";
 
@@ -54,13 +54,9 @@ export default function WallpaperDetails() {
     if (!wallpaper) return;
 
     try {
-      await addDownload(wallpaper.id);
-
-      // open image
-
-      window.open(wallpaper.imageUrl || wallpaper.thumbnailUrl, "_blank");
+      await startProtectedDownload(wallpaper.id);
     } catch (error) {
-      window.open(wallpaper.thumbnailUrl, "_blank");
+      window.alert(downloadError(error));
     }
   }
 

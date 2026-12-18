@@ -41,7 +41,7 @@ export default function Sidebar() {
     } catch (error) {
       console.log("Logout failed:", error);
     } finally {
-      localStorage.removeItem("token");
+      localStorage.removeItem("session");
 
       localStorage.removeItem("user");
 
