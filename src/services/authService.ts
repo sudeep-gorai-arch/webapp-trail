@@ -21,15 +21,11 @@ export const login = async (data: AuthRequest) => {
 };
 
 // ==============================
-// REGISTER (Optional)
+// GOOGLE SIGN-IN
 // ==============================
 
-export const register = async (data: AuthRequest) => {
-    const response = await API.post<ApiResponse<AuthResponse>>(
-        "/auth/register",
-        data
-    );
-
+export const googleLogin = async (idToken: string) => {
+    const response = await API.post<ApiResponse<AuthResponse>>("/auth/google", { idToken });
     return response.data;
 };
 

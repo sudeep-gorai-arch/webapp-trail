@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
-import Link from "next/link";
+import Script from "next/script";
+import type { AuthResponse } from "@/types/auth";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
@@ -10,11 +11,25 @@ import { FiEye, FiEyeOff } from "react-icons/fi";
 
 import Navbar from "@/components/website/Navbar";
 
-import { login } from "@/services/authService";
+import { login, googleLogin } from "@/services/authService";
 
 import axios from "axios";
 
+declare global {
+  interface Window {
+    google?: { accounts: { id: {
+      initialize(config: { client_id: string; callback: (result: { credential: string }) => void }): void;
+      renderButton(container: HTMLElement, options: { theme: string; size: string }): void;
+    } } };
+  }
+}
+
+function forPremium() {
+  return new URLSearchParams(window.location.search).get("next") === "premium";
+}
+
 export default function LoginPage() {
+  const googleButton = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
   const [email, setEmail] = useState("");
@@ -30,10 +45,37 @@ export default function LoginPage() {
   useEffect(() => {
     const token = localStorage.getItem("token");
 
-    if (token) {
-      router.replace("/");
+    if (token && localStorage.getItem("user")) {
+      router.replace(forPremium() ? "/premium#plans" : "/");
     }
   }, [router]);
+
+  function finishLogin({ token, user }: AuthResponse) {
+    localStorage.setItem("token", token);
+    localStorage.setItem("user", JSON.stringify(user));
+    const role = typeof user.role === "string" ? user.role : user.role?.name;
+    router.replace(forPremium() ? "/premium#plans" : role === "ADMIN" ? "/admin" : "/");
+  }
+
+  function setupGoogle() {
+    const google = window.google?.accounts.id;
+    if (!google || !googleButton.current) return;
+    google.initialize({
+      client_id: process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || "966374671800-vcb8487op5tc1s7vfbpmqjlkctg90rmd.apps.googleusercontent.com",
+      callback: async ({ credential }) => {
+        setLoading(true);
+        setError("");
+        try {
+          finishLogin((await googleLogin(credential)).data);
+        } catch {
+          setError("Google sign-in failed. Please try again.");
+        } finally {
+          setLoading(false);
+        }
+      },
+    });
+    google.renderButton(googleButton.current, { theme: "outline", size: "large" });
+  }
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
@@ -47,30 +89,15 @@ export default function LoginPage() {
         password,
       });
 
-      const { token, user } = res.data;
-
-      localStorage.setItem("token", token);
-
-      localStorage.setItem("user", JSON.stringify(user));
-
-      /**
-       * Role based redirect
-       */
-      const role = typeof user.role === "string" ? user.role : user.role?.name;
-
-      if (role === "ADMIN") {
-        router.replace("/admin");
-      } else {
-        router.replace("/");
-      }
-    } catch (err: any) {
-      setError(err.response?.data?.message || "Login failed");
+      finishLogin(res.data);
+    } catch (err) {
+      setError(axios.isAxiosError(err) ? err.response?.data?.message || "Login failed" : "Login failed");
     } finally {
       setLoading(false);
     }
   }
   return (
-    <main className="min-h-screen text-white">
+    <main className="min-h-screen theme-text">
       <Navbar />
 
       <section
@@ -124,7 +151,7 @@ export default function LoginPage() {
           <p
             className="
             text-center
-            text-gray-400
+            theme-muted
             mt-3
             mb-10
             "
@@ -148,7 +175,14 @@ export default function LoginPage() {
             </div>
           )}
 
-          <label className="text-sm text-gray-300">Email</label>
+          <Script src="https://accounts.google.com/gsi/client" onReady={setupGoogle}
+            onError={() => setError("Google sign-in could not load. Refresh to try again.")} />
+          <div className="flex justify-center" ref={googleButton} />
+          <p className="text-center text-sm theme-muted mt-3 mb-6">
+            Use Google to create an account or access your app purchases.
+          </p>
+          <p className="theme-muted mb-3 text-sm">Or sign in with your existing password</p>
+          <label className="text-sm theme-muted">Email</label>
 
           <input
             type="email"
@@ -171,7 +205,7 @@ export default function LoginPage() {
             required
           />
 
-          <label className="text-sm text-gray-300">Password</label>
+          <label className="text-sm theme-muted">Password</label>
 
           <div className="relative mt-2">
             <input
@@ -202,8 +236,8 @@ export default function LoginPage() {
               right-5
               top-1/2
               -translate-y-1/2
-              text-gray-400
-              hover:text-white
+              theme-muted
+              hover:theme-text
               "
             >
               {showPassword ? <FiEyeOff /> : <FiEye />}
@@ -218,7 +252,7 @@ export default function LoginPage() {
             py-4
             rounded-full
             bg-gradient-to-r
-            from-blue-500
+            text-white from-blue-500
             via-purple-500
             to-pink-500
             font-black
@@ -230,25 +264,6 @@ export default function LoginPage() {
             {loading ? "Signing in..." : "Login 🚀"}
           </button>
 
-          <p
-            className="
-            text-center
-            text-gray-400
-            mt-8
-            "
-          >
-            New to FlexiWalls?
-            <Link
-              href="/signup"
-              className="
-              ml-2
-              text-purple-300
-              font-bold
-              "
-            >
-              Create Account
-            </Link>
-          </p>
         </form>
       </section>
     </main>
