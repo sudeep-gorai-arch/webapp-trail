@@ -114,14 +114,11 @@ export default function DeleteAccountPage() {
 
         <section aria-labelledby="processing-heading" className="mt-12">
           <h2 id="processing-heading" className="text-2xl font-bold">
-            Processing and retention periods
+            Processing and retention
           </h2>
           <p className="mt-3 leading-7 text-[var(--text-muted)]">
-            We process emailed deletion requests within 3 days of receipt.
-            Account ownership must be verified before we delete personal data.
-            Limited residual records are retained for up to 15 days after
-            account deletion and then deleted, unless a longer retention
-            period is required by law.
+            For requests made by email, we verify account ownership before
+            processing the deletion request.
           </p>
         </section>
 
@@ -131,10 +128,9 @@ export default function DeleteAccountPage() {
           </h2>
           <p className="mt-3 leading-7 text-[var(--text-muted)]">
             When your account deletion request is verified and processed,
-            your account and associated server-side information are deleted,
-            with limited residual records retained for up to 15 days after account
-            deletion. Records that must be kept longer to meet a legal
-            obligation are retained only for the legally required period.
+            your account and associated information are removed from our active
+            service. Limited records may remain where necessary for legal,
+            security, fraud-prevention, or payment-related purposes.
           </p>
 
           <div className="mt-6 grid gap-4 md:grid-cols-3">
@@ -176,10 +172,12 @@ export default function DeleteAccountPage() {
               no longer want them.
             </li>
             <li>
-              Limited transaction and technical records may be retained for up to
-              15 days after account deletion. Where a legal obligation requires
-              longer retention, only the required records are kept for that
-              period.
+              Google Play and Razorpay may retain their payment records under
+              their own policies and legal obligations. See the{" "}
+              <a className="font-semibold text-purple-400 underline" href="/privacy-policy">
+                FlexiWalls Privacy Policy
+              </a>{" "}
+              for more information about retention.
             </li>
           </ul>
         </section>
