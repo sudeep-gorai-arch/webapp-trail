@@ -1,6 +1,6 @@
 import Navbar from "@/components/website/Navbar";
 
-const LAST_UPDATED = "October 27, 2026";
+const LAST_UPDATED = "December 19, 2026";
 const SUPPORT_EMAIL = "support.flexiwalls@gmail.com";
 const APP_NAME = "FlexiWalls";
 const PACKAGE_NAME = "com.flexiwalls.app";
@@ -58,6 +58,10 @@ const sections: PolicySection[] = [
       {
         label: "App activity:",
         text: "We process favorites, likes, wallpaper download history, selected download quality, daily download counts, subscription status, and related activity needed to provide app features and prevent abuse.",
+      },
+      {
+        label: "Search queries:",
+        text: "When you search for wallpapers, the words you enter are sent to our server to return relevant results. Search terms may appear in operational request logs used to keep the service running, diagnose errors, and prevent abuse. The technical-records retention rules below apply to those logs.",
       },
       {
         label: "Guest activity:",
@@ -143,9 +147,9 @@ const sections: PolicySection[] = [
   },
   {
     id: "payments",
-    title: "6. Premium purchases and Google Play Billing",
+    title: "6. Premium purchases and payment providers",
     paragraphs: [
-      "Purchases made in the Android app are processed through Google Play Billing. Google handles payment credentials and the payment methods connected to your Google Play account.",
+      "Purchases made in the Android app are processed through Google Play Billing. Google handles payment credentials and the payment methods connected to your Google Play account. Purchases made on the website use Razorpay Checkout. Razorpay processes payment credentials; FlexiWalls receives order and payment references, the selected plan, amount, currency, and verification status to confirm the purchase and activate Premium.",
       "FlexiWalls receives purchase and subscription information needed to verify the transaction, activate premium access, restore purchases, process cancellation or expiry, resolve disputes, prevent fraud, and satisfy accounting or legal requirements. We do not receive or store your full card number, CVV, UPI PIN, or online-banking password.",
       "Managing or deleting your FlexiWalls account does not automatically cancel a Google Play subscription. Subscriptions must also be managed through Google Play. Some transaction records may be retained when required for tax, accounting, refunds, disputes, chargebacks, fraud prevention, or legal compliance.",
     ],
@@ -157,6 +161,10 @@ const sections: PolicySection[] = [
       {
         label: "Google:",
         text: "Google provides Sign-In, Google Play Billing, Google Mobile Ads, Play services, and related fraud-prevention, attribution, and device services.",
+      },
+      {
+        label: "Razorpay:",
+        text: "Razorpay processes payments made on the FlexiWalls website and provides transaction information needed to verify payments and handle payment-related matters.",
       },
       {
         label: "Backend hosting:",
@@ -205,7 +213,7 @@ const sections: PolicySection[] = [
       },
       {
         label: "Purchase records:",
-        text: "Transaction and entitlement records may be retained for accounting, tax, refunds, disputes, chargebacks, fraud prevention, and compliance. Following account deletion, limited residual records are retained for up to 15 days, unless a longer period is required by law.",
+        text: "After account deletion, payment providers may retain transactions under their own policies and legal obligations. Limited records may also be retained where necessary for tax, accounting, refunds, disputes, or fraud prevention, and only for as long as needed for those purposes or as required by law.",
       },
     ],
   },
@@ -213,10 +221,10 @@ const sections: PolicySection[] = [
     id: "deletion",
     title: "9. Account and data deletion",
     paragraphs: [
-      "We process emailed deletion requests within 3 days of receipt. Account ownership must be verified before personal data is deleted.",
-      "After account deletion, limited residual records are retained for up to 15 days and then deleted. Records that must be kept longer to meet a legal obligation are retained only for the legally required period.",
-      "To delete your account in the app, open Settings and select \"Delete Account and Data.\" This sends a deletion request to the FlexiWalls service and removes the account and associated server-side data that is not required to be retained by law or for legitimate security, fraud-prevention, transaction, or dispute purposes.",
-      "You may also request account or data deletion by emailing support.flexiwalls@gmail.com with the subject \"FlexiWalls Account Deletion Request.\" Include the email address associated with your FlexiWalls account. We may ask you to verify account ownership before completing the request.",
+      "To delete your account in the app, open Settings and select “Delete Account and Data.” When the request succeeds, the service removes your account and associated server records immediately, except for limited information described below.",
+      "Limited records, such as operational logs or transaction records, may be kept separately only as long as necessary for security, fraud prevention, transaction or dispute handling, or legal obligations.",
+      "You may also request deletion by emailing support.flexiwalls@gmail.com with the subject “FlexiWalls Account Deletion Request” and including the email address associated with your account.",
+      "Email requests are handled separately from in-app deletion. We may ask you to verify account ownership before we complete the request.",
       "Deleting your FlexiWalls account does not automatically remove wallpaper files already saved on your device and does not automatically cancel a Google Play subscription. Remove downloaded files from the app or gallery and manage subscriptions through Google Play.",
     ],
   },
