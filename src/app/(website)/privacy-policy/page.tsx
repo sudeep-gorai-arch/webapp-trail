@@ -22,7 +22,7 @@ const quickFacts = [
   },
   {
     title: "Your personal photo library is not uploaded",
-    text: "Media permissions are used only for wallpaper download, save, selection, and deletion features you request.",
+    text: "On Android 10 and later, the updated app manages its own wallpaper downloads without requesting access to your photo or video library.",
   },
   {
     title: "Free users may see Google ads",
@@ -113,11 +113,11 @@ const sections: PolicySection[] = [
       },
       {
         label: "Photos and media:",
-        text: "Photo and media access is used to save wallpapers, locate app-created downloads, and delete wallpapers you select. FlexiWalls does not intentionally upload or scan unrelated photos or videos from your personal library.",
+        text: "On Android 10 and later, the updated app saves and manages its own wallpaper downloads without requesting access to your photo or video library. On Android 9 and earlier, shared-storage permission is required to save and manage downloads. FlexiWalls does not scan or upload unrelated personal photos or videos.",
       },
       {
         label: "Media location metadata:",
-        text: "The Android build may include media-location access through the media-library integration. FlexiWalls does not use photo location metadata for advertising, user profiling, or upload to our servers.",
+        text: "The updated Android app does not request permission to access photo location metadata. FlexiWalls does not read or upload that metadata. This is separate from approximate location inferred from IP addresses for advertising, as described above.",
       },
       {
         label: "Set wallpaper:",
