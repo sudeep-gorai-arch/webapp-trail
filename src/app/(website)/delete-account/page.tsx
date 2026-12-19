@@ -117,8 +117,8 @@ export default function DeleteAccountPage() {
             Processing and retention
           </h2>
           <p className="mt-3 leading-7 text-[var(--text-muted)]">
-            For requests made by email, we verify account ownership before
-            processing the deletion request.
+            Email requests are handled separately from in-app deletion. We may
+            ask you to verify account ownership before we complete the request.
           </p>
         </section>
 
@@ -127,10 +127,11 @@ export default function DeleteAccountPage() {
             What happens to your data?
           </h2>
           <p className="mt-3 leading-7 text-[var(--text-muted)]">
-            When your account deletion request is verified and processed,
-            your account and associated information are removed from our active
-            service. Limited records may remain where necessary for legal,
-            security, fraud-prevention, or payment-related purposes.
+            When deletion succeeds, we remove your account and associated server
+            records. Limited records, such as operational logs or transaction
+            records, may be kept separately only as long as necessary for
+            security, fraud prevention, transaction or dispute handling, or
+            legal obligations.
           </p>
 
           <div className="mt-6 grid gap-4 md:grid-cols-3">
