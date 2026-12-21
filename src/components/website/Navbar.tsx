@@ -116,10 +116,6 @@ export default function Navbar() {
       url: "/categories",
     },
 
-    {
-      name: "Premium",
-      url: "/premium",
-    },
 
     {
       name: "Favorites",
@@ -412,7 +408,7 @@ rounded-xl
           </>
         ) : (
           pathname !== "/login" && (
-            <Link href={pathname === "/premium" ? "/login?next=premium" : "/login"}
+            <Link href="/login"
               className="px-3 sm:px-6 py-3 rounded-full bg-gradient-to-r from-blue-600 to-purple-700 text-white font-bold">
               Login
             </Link>

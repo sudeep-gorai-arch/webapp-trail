@@ -176,7 +176,7 @@ opacity-80
 
 "
         >
-          Premium {quality} Wallpaper Collection
+          {quality} Wallpaper Collection
         </p>
 
         <div

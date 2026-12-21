@@ -215,7 +215,7 @@ text-gray-400
 text-lg
 "
             >
-              Premium {quality} Ultra HD wallpaper for your device.
+              {quality} Ultra HD wallpaper for your device.
             </p>
 
             <div

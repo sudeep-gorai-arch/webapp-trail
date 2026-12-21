@@ -296,7 +296,7 @@ const appendCommonWallpaperFields = (
 // LIST WALLPAPERS
 // =============================
 
-export const getWallpapers = async (
+const listWallpapers = async (
     limit = 10,
     offset = 0,
     search = "",
@@ -309,6 +309,7 @@ export const getWallpapers = async (
         mediaType?: WallpaperMediaType;
         sort?: "latest" | "popular" | "downloads" | "likes" | "featured";
     },
+    admin = false,
 ) => {
     const params: Record<string, string | number | boolean | undefined> = {
         limit,
@@ -326,7 +327,7 @@ export const getWallpapers = async (
     }
 
     const response = await API.get<ApiResponse<Wallpaper[]>>(
-        "/wallpapers",
+        admin ? "/admin-wallpapers" : "/wallpapers",
         {
             params,
             headers: {
@@ -342,6 +343,10 @@ export const getWallpapers = async (
 };
 
 // =============================
+export const getWallpapers = (...[limit, offset, search, category, active, extra]: Parameters<typeof listWallpapers>) => listWallpapers(limit, offset, search, category, active, extra);
+
+export const getAdminWallpapers = (...args: Parameters<typeof listWallpapers>) => listWallpapers(args[0], args[1], args[2], args[3], args[4], args[5], true);
+
 // FEATURED WALLPAPERS
 // =============================
 
@@ -405,9 +410,9 @@ export const getPremiumWallpapers = async (limit = 20) => {
 // WALLPAPER DETAILS
 // =============================
 
-export const getWallpaperById = async (id: string) => {
+const wallpaperById = async (id: string, admin = false) => {
     const response = await API.get<ApiResponse<Wallpaper>>(
-        `/wallpapers/${id}`,
+        `${admin ? "/admin-wallpapers" : "/wallpapers"}/${id}`,
     );
 
     return {
@@ -417,6 +422,9 @@ export const getWallpaperById = async (id: string) => {
 };
 
 // =============================
+export const getWallpaperById = (id: string) => wallpaperById(id);
+export const getAdminWallpaperById = (id: string) => wallpaperById(id, true);
+
 // CREATE SINGLE WALLPAPER
 // =============================
 

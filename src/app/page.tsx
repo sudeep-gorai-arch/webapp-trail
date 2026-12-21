@@ -8,7 +8,6 @@ import Navbar from "@/components/website/Navbar";
 import Hero from "@/components/website/Hero";
 import HeroWallpaper from "@/components/website/HeroWallpaper";
 import WallpaperGrid from "@/components/website/WallpaperGrid";
-import PremiumBanner from "@/components/website/PremiumBanner";
 import Footer from "@/components/website/Footer";
 
 import {
@@ -323,26 +322,6 @@ font-black
         </div>
 
         {loading ? <p>Loading...</p> : <WallpaperGrid wallpapers={trending} />}
-      </section>
-
-      {/* PREMIUM */}
-
-      <section
-        className="
-
-px-6
-
-md:px-16
-
-max-w-[1500px]
-
-mx-auto
-
-mt-24
-
-"
-      >
-        <PremiumBanner />
       </section>
 
       <Footer />

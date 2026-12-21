@@ -85,7 +85,7 @@ text-lg
 leading-8
 "
           >
-            FlexiWalls is a premium wallpaper platform built for users who love
+            FlexiWalls is a wallpaper platform built for users who love
             beautiful digital experiences. Discover stunning HD, 4K and 8K
             wallpapers across multiple categories with a smooth modern
             experience.

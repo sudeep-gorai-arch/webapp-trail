@@ -1,9 +1,9 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "FlexiWalls - Premium 4K Wallpapers",
+  title: "FlexiWalls - Free 4K Wallpapers",
 
-  description: "Discover premium wallpapers",
+  description: "Discover free wallpapers",
 
   icons: {
     icon: "/favicon.ico",

@@ -16,7 +16,7 @@ import {
 } from "react-icons/fi";
 
 import {
-    getWallpapers,
+    getAdminWallpapers,
     deleteWallpaper,
     toggleActive,
     toggleFeatured,
@@ -68,7 +68,7 @@ export default function Page() {
 
             const expectedActive = activeTab === "active";
 
-            const res = await getWallpapers(
+            const res = await getAdminWallpapers(
                 limit,
                 (page - 1) * limit,
                 search,

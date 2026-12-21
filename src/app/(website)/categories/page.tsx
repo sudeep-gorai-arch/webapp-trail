@@ -105,7 +105,7 @@ text-gray-400
 max-w-xl
 "
           >
-            Choose your favorite style from our premium wallpaper collections.
+            Choose your favorite style from our free wallpaper collections.
           </p>
         </div>
 

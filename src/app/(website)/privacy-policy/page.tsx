@@ -149,7 +149,7 @@ const sections: PolicySection[] = [
     id: "payments",
     title: "6. Premium purchases and payment providers",
     paragraphs: [
-      "Purchases made in the Android app are processed through Google Play Billing. Google handles payment credentials and the payment methods connected to your Google Play account. Purchases made on the website use Razorpay Checkout. Razorpay processes payment credentials; FlexiWalls receives order and payment references, the selected plan, amount, currency, and verification status to confirm the purchase and activate Premium.",
+      "Purchases made in the Android app are processed through Google Play Billing. Google handles payment credentials and the payment methods connected to your Google Play account. The website does not accept new payments. For past website purchases, FlexiWalls may retain order and payment references, the selected plan, amount, currency, and verification status.",
       "FlexiWalls receives purchase and subscription information needed to verify the transaction, activate premium access, restore purchases, process cancellation or expiry, resolve disputes, prevent fraud, and satisfy accounting or legal requirements. We do not receive or store your full card number, CVV, UPI PIN, or online-banking password.",
       "Managing or deleting your FlexiWalls account does not automatically cancel a Google Play subscription. Subscriptions must also be managed through Google Play. Some transaction records may be retained when required for tax, accounting, refunds, disputes, chargebacks, fraud prevention, or legal compliance.",
     ],
@@ -164,7 +164,7 @@ const sections: PolicySection[] = [
       },
       {
         label: "Razorpay:",
-        text: "Razorpay processes payments made on the FlexiWalls website and provides transaction information needed to verify payments and handle payment-related matters.",
+        text: "Razorpay processed past website purchases and may still provide transaction information to handle related refunds or disputes.",
       },
       {
         label: "Backend hosting:",

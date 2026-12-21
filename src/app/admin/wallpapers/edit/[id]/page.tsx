@@ -10,7 +10,7 @@ import { Formik, Form, Field } from "formik";
 
 import { FiSave, FiArrowLeft } from "react-icons/fi";
 
-import { getWallpaperById, updateWallpaper } from "@/services/wallpaperService";
+import { getAdminWallpaperById, updateWallpaper } from "@/services/wallpaperService";
 
 import { getCategories } from "@/services/categoryService";
 
@@ -44,7 +44,7 @@ export default function Page() {
             setError("");
 
             const [wallpaper, categoryRes] = await Promise.all([
-                getWallpaperById(id),
+                getAdminWallpaperById(id),
                 getCategories({ limit: 100, offset: 0 }),
             ]);
 
