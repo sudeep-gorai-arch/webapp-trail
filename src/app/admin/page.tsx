@@ -21,7 +21,7 @@ import {
 } from "recharts";
 
 import { getCategories } from "@/services/categoryService";
-import { getWallpapers } from "@/services/wallpaperService";
+import { getAdminWallpapers } from "@/services/wallpaperService";
 import { userService, User } from "@/services/userService";
 import { Category } from "@/types/category";
 import { Wallpaper } from "@/types/wallpaper";
@@ -51,7 +51,7 @@ export default function Admin() {
             setError("");
 
             const [wallpaperRes, categoryRes, userRes] = await Promise.allSettled([
-                getWallpapers(20, 0, "", "", undefined, { sort: "downloads" }),
+                getAdminWallpapers(20, 0, "", "", undefined, { sort: "downloads" }),
                 getCategories({ limit: 100, offset: 0 }),
                 userService.me(),
             ]);

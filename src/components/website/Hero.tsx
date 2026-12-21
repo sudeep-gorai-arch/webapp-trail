@@ -106,7 +106,7 @@ export default function Hero() {
             leading-8
             "
           >
-            Personalize your devices with premium 4K and 8K wallpapers across
+            Personalize your devices with free 4K and 8K wallpapers across
             Anime, Gaming, Cars, Nature and Space.
           </p>
 

@@ -13,10 +13,6 @@ export default function Footer() {
       url: "/categories",
     },
 
-    {
-      name: "Premium",
-      url: "/premium",
-    },
 
     {
       name: "Privacy",
@@ -99,7 +95,7 @@ max-w-sm
 mt-5
 "
           >
-            Premium wallpapers platform for 4K & 8K collections.
+            Free wallpapers for your devices.
           </p>
         </div>
 

@@ -24,10 +24,6 @@ declare global {
   }
 }
 
-function forPremium() {
-  return new URLSearchParams(window.location.search).get("next") === "premium";
-}
-
 export default function LoginPage() {
   const googleButton = useRef<HTMLDivElement>(null);
   const router = useRouter();
@@ -49,7 +45,7 @@ export default function LoginPage() {
       void getMe().then(result => {
         if (localStorage.getItem("session") !== token) return;
         localStorage.setItem("user", JSON.stringify(result.data));
-        router.replace(forPremium() ? "/premium#plans" : "/");
+        router.replace("/");
       }).catch(() => { /* Invalid or unavailable session: keep sign-in visible. */ });
     }
   }, [router]);
@@ -59,7 +55,7 @@ export default function LoginPage() {
     localStorage.setItem("session", crypto.randomUUID());
     localStorage.setItem("user", JSON.stringify(user));
     const role = typeof user.role === "string" ? user.role : user.role?.name;
-    router.replace(forPremium() ? "/premium#plans" : role === "ADMIN" ? "/admin" : "/");
+    router.replace(role === "ADMIN" ? "/admin" : "/");
   }
 
   function setupGoogle() {
